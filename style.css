@@ -16,8 +16,8 @@ body {
 .container {
   width: 90%;
   max-width: 1000px;
-  height: 90%;
-  max-height: 500px;
+  min-height: 500px;
+  height: auto;
   border: none;
   border-radius: 10px;
   display: grid;
@@ -99,4 +99,32 @@ button:hover {
 .container-3 button:hover {
   background-color: hsl(179, 100%, 13%);
   color: hsl(0, 0%, 95%);
+}
+@media screen and (max-width: 600px) {
+  body {
+    padding: 50px 20px;
+    align-items: flex-start;
+  }
+  .container {
+    height: calc(450px * 3);
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    overflow: scroll;
+  }
+  .container-1 {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    border-radius: 10px 10px 0 0;
+  }
+  .container-2 {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    border-radius: 0;
+  }
+  .container-3 {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+    border-radius: 0 0 10px 10px;
+  }
 }
